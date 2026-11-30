@@ -1,0 +1,240 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private customer profile and saved shipping details",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 20 },
+        "address": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "createdAt", "updatedAt"]
+    },
+    "CartItem": {
+      "title": "CartItem",
+      "description": "Persisted shopping bag line item for signed-in users",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "brand": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "volumeMl": { "type": "number" },
+        "price": { "type": "number" },
+        "quantity": { "type": "number" },
+        "imageUrl": { "type": "string", "maxLength": 250000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "productName", "brand", "volumeMl", "price", "quantity", "updatedAt"]
+    },
+    "StaffRole": {
+      "title": "StaffRole",
+      "description": "Role-based access control document for store owner and staff",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["owner", "staff"] },
+        "grantedBy": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "grantedBy", "createdAt", "updatedAt"]
+    },
+    "StaffInvite": {
+      "title": "StaffInvite",
+      "description": "Owner-issued email invite allowing staff onboarding",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["owner", "staff"] },
+        "invitedBy": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "displayName", "role", "invitedBy", "createdAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Perfume catalog product with 10ml, 50ml, 100ml variant pricing and inventory",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "brand": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "gender": { "type": "string", "enum": ["nam", "nu", "unisex"] },
+        "category": { "type": "string", "enum": ["nuoc-hoa-nam", "nuoc-hoa-nu", "nuoc-hoa-unisex", "nuoc-hoa-cao-cap", "set-qua-tang"] },
+        "description": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "scentFamily": { "type": "string", "maxLength": 160 },
+        "style": { "type": "string", "maxLength": 200 },
+        "usageGuide": { "type": "string", "maxLength": 1000 },
+        "topNotes": { "type": "string", "maxLength": 300 },
+        "middleNotes": { "type": "string", "maxLength": 300 },
+        "baseNotes": { "type": "string", "maxLength": 300 },
+        "imageUrl": { "type": "string", "minLength": 1, "maxLength": 250000 },
+        "price10ml": { "type": "number" },
+        "price50ml": { "type": "number" },
+        "price100ml": { "type": "number" },
+        "originalPrice100ml": { "type": "number" },
+        "stock10ml": { "type": "number" },
+        "stock50ml": { "type": "number" },
+        "stock100ml": { "type": "number" },
+        "isBestSeller": { "type": "boolean" },
+        "isNew": { "type": "boolean" },
+        "isLuxury": { "type": "boolean" },
+        "isGiftSet": { "type": "boolean" },
+        "isOnSale": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "name", "brand", "gender", "category", "description",
+        "scentFamily", "style", "usageGuide", "topNotes", "middleNotes", "baseNotes",
+        "imageUrl", "price10ml", "price50ml", "price100ml",
+        "stock10ml", "stock50ml", "stock100ml",
+        "isBestSeller", "isNew", "isLuxury", "isGiftSet", "isOnSale",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer purchase order with shipping PII and status lifecycle",
+      "type": "object",
+      "properties": {
+        "orderCode": { "type": "string", "minLength": 4, "maxLength": 40, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerUid": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "customerPhone": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "customerEmail": { "type": "string", "maxLength": 200 },
+        "shippingAddress": { "type": "string", "minLength": 5, "maxLength": 350 },
+        "paymentMethod": { "type": "string", "enum": ["cod", "bank_transfer", "momo"] },
+        "itemSummary": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "items": { "type": "array" },
+        "totalQuantity": { "type": "number" },
+        "subtotal": { "type": "number" },
+        "shippingFee": { "type": "number" },
+        "discount": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "status": { "type": "string", "enum": ["cho_xac_nhan", "da_xac_nhan", "dang_giao", "da_giao", "da_huy"] },
+        "note": { "type": "string", "maxLength": 500 },
+        "isSampleData": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "orderCode", "customerUid", "customerName", "customerPhone", "shippingAddress",
+        "paymentMethod", "itemSummary", "items", "totalQuantity",
+        "subtotal", "shippingFee", "discount", "totalAmount",
+        "status", "isSampleData", "createdAt", "updatedAt"
+      ]
+    },
+    "OrderTracking": {
+      "title": "OrderTracking",
+      "description": "Non-PII public order tracking status mirror keyed by orderCode",
+      "type": "object",
+      "properties": {
+        "orderCode": { "type": "string", "minLength": 4, "maxLength": 40, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "status": { "type": "string", "enum": ["cho_xac_nhan", "da_xac_nhan", "dang_giao", "da_giao", "da_huy"] },
+        "totalAmount": { "type": "number" },
+        "totalQuantity": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["cod", "bank_transfer", "momo"] },
+        "isSampleData": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderCode", "status", "totalAmount", "totalQuantity", "paymentMethod", "isSampleData", "createdAt", "updatedAt"]
+    },
+    "ProductReview": {
+      "title": "ProductReview",
+      "description": "Customer rating and review on a perfume product",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "minLength": 3, "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "userId", "userName", "rating", "comment", "createdAt"]
+    },
+    "AnalyticsEvent": {
+      "title": "AnalyticsEvent",
+      "description": "First-party storefront visit and funnel event (no PII)",
+      "type": "object",
+      "properties": {
+        "sessionId": { "type": "string", "minLength": 4, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "eventType": { "type": "string", "enum": ["page_view", "view_item", "add_to_cart", "begin_checkout", "purchase"] },
+        "productId": { "type": "string", "maxLength": 128 },
+        "productName": { "type": "string", "maxLength": 160 },
+        "source": { "type": "string", "enum": ["google", "facebook", "tiktok", "instagram", "direct"] },
+        "device": { "type": "string", "enum": ["mobile", "desktop", "tablet"] },
+        "orderCode": { "type": "string", "maxLength": 40 },
+        "amount": { "type": "number" },
+        "isSampleData": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sessionId", "eventType", "source", "device", "isSampleData", "createdAt"]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Storefront configuration including GA4 measurement ID and promo bar",
+      "type": "object",
+      "properties": {
+        "gaMeasurementId": { "type": "string", "maxLength": 40 },
+        "promoBannerText": { "type": "string", "maxLength": 200 },
+        "promoActive": { "type": "boolean" },
+        "freeShippingThreshold": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["gaMeasurementId", "promoBannerText", "promoActive", "freeShippingThreshold", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private customer profile documents"
+    },
+    "/users/{userId}/cart/{cartItemId}": {
+      "schema": { "$ref": "#/entities/CartItem" },
+      "description": "Customer persisted shopping cart items"
+    },
+    "/staff_roles/{uid}": {
+      "schema": { "$ref": "#/entities/StaffRole" },
+      "description": "Admin owner and staff RBAC assignments"
+    },
+    "/staff_invites/{inviteEmail}": {
+      "schema": { "$ref": "#/entities/StaffInvite" },
+      "description": "Owner-managed email invites for staff onboarding"
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Perfume catalog items"
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders containing shipping PII"
+    },
+    "/order_tracking/{orderCode}": {
+      "schema": { "$ref": "#/entities/OrderTracking" },
+      "description": "Non-PII order status lookup keyed by orderCode"
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/ProductReview" },
+      "description": "Product customer reviews"
+    },
+    "/analytics_events/{eventId}": {
+      "schema": { "$ref": "#/entities/AnalyticsEvent" },
+      "description": "First-party analytics funnel and traffic events"
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreSettings" },
+      "description": "Storefront public configuration"
+    }
+  }
+}

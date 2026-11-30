@@ -1,0 +1,8 @@
+{
+  "name": "MQ Perfume – Nước Hoa Minh Quang",
+  "description": "Khám phá nước hoa nam, nữ và unisex chính hãng tại Nước Hoa Minh Quang Perfume. Giao hàng toàn quốc, bảo đảm mùi hương chuẩn xác.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
